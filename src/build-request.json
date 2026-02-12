@@ -1,0 +1,111 @@
+{
+  "kind": "build_request",
+  "title": "Update GST upload and Admin GST export to use new column set (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST+SGST or IGST)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-19",
+      "text": "Update the GST data model stored in the backend so each GST Input/Output record can represent the columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and either CGST+SGST or IGST (while keeping existing GST records readable so other portal features remain intact).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "Keeping other things intact,in the GST tab\nGST Input and Ouput data should include the following column\n1.Date\n2.GSTIN\n3.HSN/SAC\n4.Taxable Amount\n5.GST Rate in %\n6.CGST & SGST\nor IGST\nThe report generated at Admin portal should reflect the above mentioned column"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend `GSTRRecord` supports fields for: date, gstin, hsnSac, taxableAmount, gstRatePercent, cgst, sgst, igst (types appropriate for Motoko/Candid).",
+        "Existing stored GST records (created under the prior `{amount, description, date?}` shape) remain queryable without trapping and continue to appear in `getGSTRRecords()` and admin `getClientDetailedView()` responses.",
+        "`getTotalForGSTRRecordType()` continues to return a total for input/output records without errors after the model change."
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Add a state migration for persisted GST records so upgrading the canister preserves previously stored GST records after the backend `GSTRRecord` type change.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "Keeping other things intact,in the GST tab\nGST Input and Ouput data should include the following column"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A conditional migration is included for upgrades that maps existing persisted GST records into the new record structure with safe defaults (e.g., missing gstin/hsnSac/rate/tax components become empty/0).",
+        "After upgrade, `getGSTRRecords()` returns the same number of records as before upgrade for a given user, and no records are lost."
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Update the GST upload parser to accept GST Input/Output files containing the required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST) and create `GSTRRecord` objects populated with these fields.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "GST Input and Ouput data should include the following column\n1.Date\n2.GSTIN\n3.HSN/SAC\n4.Taxable Amount\n5.GST Rate in %\n6.CGST & SGST\nor IGST"
+        ]
+      },
+      "acceptanceCriteria": [
+        "GST upload parsing no longer requires the legacy columns `Amount` and `Description`.",
+        "Parsing succeeds when the upload contains the specified columns and produces records where `gstin`, `hsnSac`, `taxableAmount`, `gstRatePercent`, and tax component fields are populated from the file.",
+        "Parser validates required fields (at minimum: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %) and returns a clear English error message identifying missing/invalid columns or values.",
+        "For the tax column requirement, the parser supports either: (a) separate `CGST` and `SGST` values, or (b) an `IGST` value; rows without any tax values are rejected or defaulted consistently (documented in error message)."
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Update the GST tab UI text and upload guidance in the GST page so it instructs users to upload GST Input/Output data with the new required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST), while keeping the rest of the page behavior intact.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "Keeping other things intact,in the GST tab\nGST Input and Ouput data should include the following column..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All user-facing guidance strings in the GST tab reference the new columns (and no longer mention `Amount, Description` as the required GST format).",
+        "File input accept settings remain consistent with what the parser supports (no mismatch between UI guidance and actual parsing)."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Update the Admin portal GST Excel export so the generated GST Input and GST Output sheets use the required columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and a single column that reflects either CGST+SGST or IGST for each row.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "The report generated at Admin portal should reflect the above mentioned column"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/src/lib/excel/admin/gstExport.ts` exports GST Input and GST Output sheets whose table headers match exactly (case/punctuation acceptable as long as meaning matches): Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate in %, CGST & SGST or IGST.",
+        "Export values come from the stored GST record fields (not by parsing `description`).",
+        "If a record has CGST/SGST values, the tax column shows both; if a record has IGST, the tax column shows IGST (no duplicate columns).",
+        "Admin export continues to filter by selected date range as it does currently, without breaking the export flow from `AdminExportPanel`."
+      ]
+    }
+  ],
+  "constraints": [
+    "Keep other portal features and behavior unchanged except for the GST tab data columns and the Admin GST report/export reflecting those columns.",
+    "Do not modify any files under frontend immutable paths (e.g., `frontend/src/hooks/useActor.ts`, `frontend/src/hooks/useInternetIdentity.ts(x)`, `frontend/src/main.tsx`, `frontend/src/components/ui`).",
+    "Backend must remain a single Motoko actor in `backend/main.mo`; only add/adjust `backend/migration.mo` if required for persisted state upgrade."
+  ],
+  "nonGoals": [
+    "Changing Internet Identity authentication behavior or fixing the reported Internet Identity error (not requested in this change).",
+    "Changing Receipt & Payment exports or any non-GST admin reports.",
+    "Adding new admin screens or altering admin access control/roles."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

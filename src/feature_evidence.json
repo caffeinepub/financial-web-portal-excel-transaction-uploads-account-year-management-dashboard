@@ -1,0 +1,62 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-gst-upload-parser-to-accept-gst-input-output-files-containing-the-required-columns-date-gstin-hsn-sac-taxable-amount-gst-rate-cgst-sgst-or-igst-and-create-gstrrecord-objects-populated-with-these-fields",
+      "featureTitle": "Update the GST upload parser to accept GST Input/Output files containing the required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST) and create `GSTRRecord` objects populated with these fields.",
+      "files": [
+        "frontend/src/lib/excel/parseGSTR.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-gst-tab-ui-text-and-upload-guidance-in-the-gst-page-so-it-instructs-users-to-upload-gst-input-output-data-with-the-new-required-columns-date-gstin-hsn-sac-taxable-amount-gst-rate-cgst-sgst-or-igst-while-keeping-the-rest-of-the-page-behavior-intact",
+      "featureTitle": "Update the GST tab UI text and upload guidance in the GST page so it instructs users to upload GST Input/Output data with the new required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST), while keeping the rest of the page behavior intact.",
+      "files": [
+        "frontend/src/pages/gst/GSTPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-admin-portal-gst-excel-export-so-the-generated-gst-input-and-gst-output-sheets-use-the-required-columns-date-gstin-hsn-sac-taxable-amount-gst-rate-and-a-single-column-that-reflects-either-cgst-sgst-or-igst-for-each-row",
+      "featureTitle": "Update the Admin portal GST Excel export so the generated GST Input and GST Output sheets use the required columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and a single column that reflects either CGST+SGST or IGST for each row.",
+      "files": [
+        "frontend/src/lib/excel/admin/gstExport.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

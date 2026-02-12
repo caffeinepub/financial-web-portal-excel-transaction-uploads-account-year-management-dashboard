@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Web portal for clients to upload Excel bank transactions, manage financial years and bank accounts with opening/closing balances, view income/expense dashboards, and upload GST input/output data; plus a secure Admin Web Portal for super admins to oversee all client data and generate Excel exports (Receipt & Payment T‑account and GST reports).",
+  "architectural_notes": [
+    "Introduce an admin/super-admin role with cross-tenant read-only access for oversight and exports while keeping client data logically separated by authenticated user for normal client access.",
+    "GST data model + Excel parsing/export should support new GST fields: HSN/SAC and GST Rate (%), and represent tax either as CGST+SGST or as IGST per row."
+  ],
+  "known_issues": [
+    "Live version shows Internet Identity authentication error: \"Something went wrong during authentication. Authenticating service was notified and you may close this page.\""
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-prepare-the-web-portal-from-the-uploaded-zip-source-code-by-integrating-it-into-the-current-react-motoko-template-and-ensuring-the-project-builds-and-runs-end-to-end-frontend-loads-backend-canister-deploys-and-the-app-is-usable",
+      "title": "Prepare the web portal from the uploaded ZIP source code by integrating it into the current React+Motoko template and ensuring the project builds and runs end-to-end (frontend loads, backend canister deploys, and the app is usable).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-authentication-using-internet-identity-so-each-client-s-uploaded-data-and-configurations-financial-years-bank-accounts-transactions-gst-uploads-are-logically-separated-per-authenticated-user",
+      "title": "Implement authentication using Internet Identity so each client’s uploaded data and configurations (financial years, bank accounts, transactions, GST uploads) are logically separated per authenticated user.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-bank-transactions-upload-feature-that-accepts-excel-files-containing-bank-transactions-parses-them-into-a-normalized-transaction-model-date-description-amount-type-category-as-income-expense-where-possible-and-stores-them-in-the-motoko-canister-under-the-signed-in-user",
+      "title": "Add a Bank Transactions upload feature that accepts Excel files containing bank transactions, parses them into a normalized transaction model (date, description, amount, type/category as income/expense where possible), and stores them in the Motoko canister under the signed-in user.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-ui-and-backend-support-to-manage-financial-years-create-list-select-and-bank-accounts-create-list-edit-with-opening-balances-linked-to-a-financial-year-and-bank-account",
+      "title": "Provide UI and backend support to manage Financial Years (create/list/select) and Bank Accounts (create/list/edit) with opening balances linked to a financial year and bank account.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-compute-and-display-closing-balances-per-bank-account-and-financial-year-using-opening-balance-plus-aggregated-receipts-minus-aggregated-payments-from-the-stored-transactions-show-totals-clearly-in-the-ui",
+      "title": "Compute and display closing balances per bank account and financial year using opening balance plus aggregated receipts minus aggregated payments from the stored transactions; show totals clearly in the UI.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-dashboards-for-receipts-and-payments-that-support-filtering-by-date-range-and-by-month-and-present-summary-totals-and-breakdowns-suitable-for-quick-review",
+      "title": "Create dashboards for Receipts and Payments that support filtering by date range and by month, and present summary totals and breakdowns suitable for quick review.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-separate-gst-section-that-allows-uploading-gst-input-and-gst-output-excel-files-stores-the-parsed-records-under-the-signed-in-user-and-displays-basic-summaries-counts-and-totals-where-available",
+      "title": "Add a separate GST section that allows uploading GST Input and GST Output Excel files, stores the parsed records under the signed-in user, and displays basic summaries (counts and totals where available).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-professional-visual-theme-across-the-portal-colors-typography-spacing-components-appropriate-for-finance-accounting-software-ensuring-consistency-across-upload-flows-management-screens-and-dashboards",
+      "title": "Apply a coherent, professional visual theme across the portal (colors, typography, spacing, components) appropriate for finance/accounting software, ensuring consistency across upload flows, management screens, and dashboards.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-upload-bank-transactions-screen-to-accept-excel-files-e-g-xlsx-xls-instead-of-csv-and-update-all-user-facing-guidance-text-accordingly",
+      "title": "Update the Upload Bank Transactions screen to accept Excel files (e.g., .xlsx/.xls) instead of CSV, and update all user-facing guidance text accordingly.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-uploaded-transaction-type-debit-credit-handling-with-a-sign-convention-ve-amounts-represent-receipts-and-ve-amounts-represent-payments-derive-and-store-the-internal-transactiontype-from-the-sign",
+      "title": "Replace the uploaded transaction 'Type (Debit/credit)' handling with a +/- sign convention: +ve amounts represent receipts and -ve amounts represent payments; derive and store the internal transactionType from the sign.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-show-closing-bank-balances-updating-immediately-when-transactions-are-uploaded-without-requiring-a-page-refresh-and-surface-the-closing-balance-on-the-upload-bank-transactions-screen",
+      "title": "Show closing bank balances updating immediately when transactions are uploaded, without requiring a page refresh, and surface the closing balance on the Upload Bank Transactions screen.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-portal-theme-colors-to-an-orange-professional-palette-by-changing-the-global-theme-tokens-so-primary-actions-highlights-and-key-accents-render-in-orange-across-the-app",
+      "title": "Update the portal theme colors to an orange professional palette by changing the global theme tokens so primary actions, highlights, and key accents render in orange across the app.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-admin-portal-ui-with-a-left-sidebar-navigation-containing-client-overview-transaction-logs-and-global-reports-and-ensure-only-super-admin-users-can-access-these-admin-screens",
+      "title": "Implement an Admin Portal UI with a left sidebar navigation containing: “Client Overview”, “Transaction Logs”, and “Global Reports”, and ensure only Super Admin users can access these admin screens.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-admin-client-overview-dashboard-a-clean-table-view-listing-all-clients-with-view-records-and-export-actions-per-client-plus-a-client-profile-drill-in-view-that-shows-that-client-s-uploaded-financial-data-transactions-and-gst-with-basic-filtering",
+      "title": "Create the Admin “Client Overview” dashboard: a clean table view listing all clients with “View Records” and “Export” actions per client, plus a client profile drill-in view that shows that client’s uploaded financial data (transactions and GST) with basic filtering.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-export-interface-available-from-the-client-table-export-action-and-or-global-reports-that-includes-a-client-selector-dropdown-a-date-range-picker-and-buttons-to-download-excel-exports-for-1-receipt-payment-account-t-shaped-and-2-gst-input-output",
+      "title": "Add an Admin export interface (available from the client table “Export” action and/or Global Reports) that includes a client selector dropdown, a date-range picker, and buttons to download Excel exports for (1) Receipt & Payment account (T-shaped) and (2) GST Input/Output.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-receipt-payment-excel-export-for-a-selected-client-and-date-range-formatted-as-a-traditional-t-shaped-account-receipts-on-the-left-and-payments-on-the-right-including-opening-bank-balances-at-the-top-of-receipts-and-closing-bank-balances-at-the-bottom-of-payments-and-validate-that-totals-match-receipts-total-equals-payments-total",
+      "title": "Implement the “Receipt & Payment” Excel export for a selected client and date range, formatted as a traditional T-shaped account: Receipts on the left and Payments on the right, including Opening Bank Balances at the top of Receipts and Closing Bank Balances at the bottom of Payments, and validate that totals match (Receipts total equals Payments total).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-gst-excel-export-for-a-selected-client-and-date-range-producing-separate-gst-input-and-gst-output-sections-or-sheets-with-columns-date-vendor-customer-name-gstin-taxable-value-cgst-sgst-ugst-igst",
+      "title": "Implement the GST Excel export for a selected client and date range, producing separate GST Input and GST Output sections (or sheets) with columns: Date, Vendor/Customer Name, GSTIN, Taxable Value, CGST, SGST/UGST, IGST.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-gst-upload-parser-to-accept-gst-input-output-files-containing-the-required-columns-date-gstin-hsn-sac-taxable-amount-gst-rate-cgst-sgst-or-igst-and-create-gstrrecord-objects-populated-with-these-fields",
+      "title": "Update the GST upload parser to accept GST Input/Output files containing the required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST) and create `GSTRRecord` objects populated with these fields.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-gst-tab-ui-text-and-upload-guidance-in-the-gst-page-so-it-instructs-users-to-upload-gst-input-output-data-with-the-new-required-columns-date-gstin-hsn-sac-taxable-amount-gst-rate-cgst-sgst-or-igst-while-keeping-the-rest-of-the-page-behavior-intact",
+      "title": "Update the GST tab UI text and upload guidance in the GST page so it instructs users to upload GST Input/Output data with the new required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST), while keeping the rest of the page behavior intact.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-admin-portal-gst-excel-export-so-the-generated-gst-input-and-gst-output-sheets-use-the-required-columns-date-gstin-hsn-sac-taxable-amount-gst-rate-and-a-single-column-that-reflects-either-cgst-sgst-or-igst-for-each-row",
+      "title": "Update the Admin portal GST Excel export so the generated GST Input and GST Output sheets use the required columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and a single column that reflects either CGST+SGST or IGST for each row.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Excel upload for bank transactions with income/expense tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Manage financial years and bank accounts with opening balances and compute closing balances",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Dashboards for receipts and payments with filters by date range and by month",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Separate section to upload GST input and output data",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Prepare/build the web portal from the uploaded source code ZIP",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Update Upload Transaction tab: accept Excel format; represent transaction type as +ve (receipts) / -ve (payments) instead of Debit/Credit",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Show closing bank balances in real time immediately after transactions are uploaded",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Update portal theme styling to an orange color palette for a more professional look",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Secure Admin Web Portal with Super Admin role to view all registered clients and drill into client profiles to view uploads/records",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Admin data access tools: view/filter/extract client-uploaded data with navigation for Client Overview, Transaction Logs, and Global Reports",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Receipt & Payment Excel export formatted as T-shaped account including opening balances (receipts side) and closing balances (payments side) with validation that totals match",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "GST Input/Output Excel export with required columns (Date, Vendor/Customer Name, GSTIN, Taxable Value, CGST, SGST/UGST, IGST)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Admin export UI: client selector dropdown + date-range picker + Export buttons from client table (View Records / Export)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Add backend support for a Super Admin to securely list all registered clients and view each client’s stored data (profile, financial years, bank accounts, transactions, GST records) without mixing data between clients.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Update GST Input/Output upload + Admin GST report/export to use columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and CGST & SGST or IGST (keeping other portal features unchanged)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Update the GST data model stored in the backend so each GST Input/Output record can represent the columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and either CGST+SGST or IGST (while keeping existing GST records readable so other portal features remain intact).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add a state migration for persisted GST records so upgrading the canister preserves previously stored GST records after the backend `GSTRRecord` type change.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Financial web portal: Excel transaction uploads, account/year management, dashboards, and GST uploads",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

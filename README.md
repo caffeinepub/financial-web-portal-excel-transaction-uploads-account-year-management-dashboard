@@ -1,2 +1,3 @@
-# financial-web-portal-excel-transaction-uploads-account-year-management-dashboard
-Exported from Caffeine project: Financial web portal: Excel transaction uploads, account/year management, dashboards, and GST uploads
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

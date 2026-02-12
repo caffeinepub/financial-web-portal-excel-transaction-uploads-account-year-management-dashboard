@@ -1,0 +1,61 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Update GST CSV upload parsing and Admin GST Excel export for new GST column set",
+  "requirements": [
+    {
+      "id": "REQ-21",
+      "summary": "Update GST upload CSV parser to accept the new GST Input/Output columns and produce populated GSTRRecord objects.",
+      "acceptanceCriteria": [
+        "GST upload parsing no longer requires the legacy columns `Amount` and `Description`.",
+        "Parsing succeeds when the upload contains the specified columns and produces records where `gstin`, `hsnSac`, `taxableAmount`, `gstRatePercent`, and tax component fields are populated from the file.",
+        "Parser validates required fields (at minimum: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %) and returns a clear English error message identifying missing/invalid columns or values.",
+        "For the tax column requirement, the parser supports either: (a) separate `CGST` and `SGST` values, or (b) an `IGST` value; rows without any tax values are rejected or defaulted consistently (documented in error message)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/excel/parseGSTR.ts",
+          "operation": "modify",
+          "description": "Replace legacy Amount/Description-based CSV parsing with validation + mapping for the new GST columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and either CGST+SGST or IGST; construct GSTRRecord objects using these fields (including date conversion via existing time helpers) and emit clear English validation errors for missing columns/invalid values."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Align the frontend TypeScript `GSTRRecord` typing with the updated backend GST record shape used by the parser/export (e.g., supporting fields for gstin, hsnSac (or the backend’s chosen equivalent), taxableAmount, gstRatePercent (or equivalent), and CGST/SGST/IGST), while keeping compatibility with any still-present legacy fields so the frontend continues to compile during rollout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Update GST page UI guidance strings to instruct users to upload CSVs with the new required GST columns.",
+      "acceptanceCriteria": [
+        "All user-facing guidance strings in the GST tab reference the new columns (and no longer mention `Amount, Description` as the required GST format).",
+        "File input accept settings remain consistent with what the parser supports (no mismatch between UI guidance and actual parsing)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/gst/GSTPage.tsx",
+          "operation": "modify",
+          "description": "Update GST tab helper text, upload card descriptions, and any inline format guidance to reference the new required columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and either CGST & SGST or IGST; keep existing upload flow/behavior intact and ensure the file input accept settings continue to match the CSV parser."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Update Admin portal GST Excel export to use the new GST columns and source values directly from stored GST record fields.",
+      "acceptanceCriteria": [
+        "`frontend/src/lib/excel/admin/gstExport.ts` exports GST Input and GST Output sheets whose table headers match exactly (case/punctuation acceptable as long as meaning matches): Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate in %, CGST & SGST or IGST.",
+        "Export values come from the stored GST record fields (not by parsing `description`).",
+        "If a record has CGST/SGST values, the tax column shows both; if a record has IGST, the tax column shows IGST (no duplicate columns).",
+        "Admin export continues to filter by selected date range as it does currently, without breaking the export flow from `AdminExportPanel`."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/excel/admin/gstExport.ts",
+          "operation": "modify",
+          "description": "Remove description-parsing-based export and instead build GST Input/Output sheet rows from the stored GST record fields; update headers to: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate in %, CGST & SGST or IGST; render a single tax column that shows either combined CGST+SGST or IGST per record; preserve the existing date-range filtering and workbook download flow."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T08:15:01.868Z",
+  "summary": "Most of the requested GST update is implemented (new backend GST record shape, a migration, updated GST CSV parser, and updated admin GST Excel export headers/values). However, the backend GST data model does not match the required field set/names from REQ-19 (hsnSac, gstRatePercent, cgst, sgst), which may cause a spec mismatch across Candid/frontend expectations.",
+  "missing_requirements": [
+    {
+      "id": "REQ-19",
+      "requirement": "Backend `GSTRRecord` supports fields for: date, gstin, hsnSac, taxableAmount, gstRatePercent, cgst, sgst, igst (types appropriate for Motoko/Candid).",
+      "reason": "The diff updates `GSTRRecord` but uses different field names/structure than specified: `hsnCode` (not `hsnSac`), `gstRate` (not `gstRatePercent`), and a nested `cgstsSgst : ?CGSTSGST` object (not separate top-level `cgst` and `sgst`).",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "GST upload parsing appears to have been changed to a simple CSV-only parser (string split by newlines/commas) with messaging to 'export your Excel file as CSV format'.",
+      "reason": "The BuildRequest asks to update the GST upload parser for the new column set, but does not request restricting uploads to CSV-only or removing Excel parsing support.",
+      "evidence": [
+        "frontend/src/lib/excel/parseGSTR.ts"
+      ]
+    }
+  ],
+  "confidence": 0.66,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/lib/excel/admin/gstExport.ts",
+    "frontend/src/lib/excel/parseGSTR.ts",
+    "frontend/src/pages/admin/ClientRecordsPage.tsx",
+    "frontend/src/pages/gst/GSTPage.tsx",
+    "project_state.json"
+  ]
+}

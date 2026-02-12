@@ -1,0 +1,84 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T08:15:01.873Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-19",
+        "summary": "Update the GST data model stored in the backend so each GST Input/Output record can represent the columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and either CGST+SGST or IGST (while keeping existing GST records readable so other portal features remain intact).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Add a state migration for persisted GST records so upgrading the canister preserves previously stored GST records after the backend `GSTRRecord` type change.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Update the GST upload parser to accept GST Input/Output files containing the required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST) and create `GSTRRecord` objects populated with these fields.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/excel/parseGSTR.ts",
+          "frontend/src/backend.d.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/excel/parseGSTR.ts",
+          "frontend/src/backend.d.ts"
+        ]
+      },
+      {
+        "id": "REQ-22",
+        "summary": "Update the GST tab UI text and upload guidance in the GST page so it instructs users to upload GST Input/Output data with the new required columns (Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate %, CGST & SGST or IGST), while keeping the rest of the page behavior intact.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/gst/GSTPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/gst/GSTPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Update the Admin portal GST Excel export so the generated GST Input and GST Output sheets use the required columns: Date, GSTIN, HSN/SAC, Taxable Amount, GST Rate (%), and a single column that reflects either CGST+SGST or IGST for each row.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/excel/admin/gstExport.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/excel/admin/gstExport.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/lib/excel/admin/gstExport.ts",
+    "frontend/src/lib/excel/parseGSTR.ts",
+    "frontend/src/pages/admin/ClientRecordsPage.tsx",
+    "frontend/src/pages/gst/GSTPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
